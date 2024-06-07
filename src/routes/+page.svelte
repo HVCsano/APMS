@@ -1,3 +1,10 @@
+<script lang="ts">
+	const test = async () => {
+		const cucc = await fetch('/api/test');
+		console.log(await cucc.json());
+	};
+</script>
+
 <div class="flex h-screen text-center">
 	<div class="m-auto">
 		<div class="flex flex-col gap-2 rounded-2xl bg-gray-900 p-5 text-white">
@@ -26,6 +33,7 @@
 				/>
 			</div>
 			<button
+				on:click={test}
 				class=" rounded-lg bg-blue-600 text-xl font-bold text-white transition-colors duration-200 hover:bg-blue-900"
 				>Ellenőrzés</button
 			>
