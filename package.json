@@ -38,6 +38,8 @@
 	"packageManager": "pnpm@9.2.0",
 	"dependencies": {
 		"@prisma/client": "5.15.0",
-		"prisma": "^5.15.0"
+		"prisma": "^5.15.0",
+		"spin-wheel": "^4.3.2",
+		"svelte-custom-roulette": "^0.1.1"
 	}
 }
