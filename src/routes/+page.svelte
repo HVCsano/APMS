@@ -1,24 +1,8 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-
-	// 1. Configure the wheel's properties:
-
-	// 2. Decide where you want it to go:
-
-	// 3. Create the wheel in the container and initialise it with the props:
+	import Spin from '$lib/spin.svelte';
 	let name = '';
 	let url = '';
 	let azon = '';
-	onMount(async () => {
-		try {
-			const response = await fetch('https://wheelofnames.com/api');
-			const text = await response.text();
-			if (text === 'OK') {
-			}
-		} catch (error) {
-			console.error(error);
-		}
-	});
 	let page: 'check' | 'spin' = 'spin';
 </script>
 
@@ -64,11 +48,6 @@
 		</div>
 	{/if}
 	{#if page === 'spin'}
-		<iframe
-			src="https://wheelofnames.com/c6c-265"
-			frameborder="0"
-			class="m-auto h-[70vh] w-[70vw]"
-			title="Alakul"
-		></iframe>
+		<Spin></Spin>
 	{/if}
 </div>
