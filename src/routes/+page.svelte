@@ -19,7 +19,7 @@
 			console.error(error);
 		}
 	});
-	let page = 'check';
+	let page: 'check' | 'spin' = 'spin';
 </script>
 
 <div class="flex h-screen text-center">
@@ -63,5 +63,12 @@
 			</div>
 		</div>
 	{/if}
-	{#if page === 'spin'}{/if}
+	{#if page === 'spin'}
+		<iframe
+			src="https://wheelofnames.com/c6c-265"
+			frameborder="0"
+			class="m-auto h-[70vh] w-[70vw]"
+			title="Alakul"
+		></iframe>
+	{/if}
 </div>
