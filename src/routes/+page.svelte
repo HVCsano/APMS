@@ -3,7 +3,7 @@
 	let name = '';
 	let url = '';
 	let azon = '';
-	let page: 'check' | 'spin' = 'spin';
+	let page: 'check' | 'spin' = 'check';
 </script>
 
 <div class="flex h-screen text-center">
@@ -48,6 +48,8 @@
 		</div>
 	{/if}
 	{#if page === 'spin'}
-		<Spin></Spin>
+		<div class="m-auto">
+			<Spin></Spin>
+		</div>
 	{/if}
 </div>
