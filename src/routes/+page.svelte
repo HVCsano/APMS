@@ -1,9 +1,30 @@
 <script lang="ts">
 	import Spin from '$lib/spin.svelte';
+	export let data;
 	let name = '';
 	let url = '';
 	let azon = '';
+	let error = '';
 	let page: 'check' | 'spin' = 'check';
+	const goandspin = async () => {
+		error = '';
+		if (name != '' && url != '' && azon != '') {
+			const ellenorzes = await fetch(
+				`/api/wheel/checkentries?name=${name}&url=${url}&azon=${azon}`
+			);
+			const res = await ellenorzes.json();
+
+			if (ellenorzes.ok) {
+				page = 'spin';
+			} else {
+				if (res.error === 'alreadyurl') error = 'Ez a kép már fel lett töltve!';
+				if (res.error === 'alreadyazon') error = 'Ez a számla már fel lett töltve!';
+				if (res.error === 'dailycap') error = 'Naponta csak egyszer pörgethet!';
+			}
+		} else {
+			error = 'Kérem töltse ki az összes mezőt!';
+		}
+	};
 </script>
 
 <div class="flex h-screen text-center">
@@ -11,6 +32,7 @@
 		<div class="m-auto">
 			<div class="flex flex-col gap-2 rounded-2xl bg-gray-900 p-5 text-white">
 				<h1 class="text-2xl font-bold text-white">Pörgetés előtt kérem töltse ki ezt a lapot.</h1>
+				<h2 class="font-bold text-red-600">{error}</h2>
 				<div>
 					<h2 class="font-bold">Neve: ((IC Név))</h2>
 					<input
@@ -38,9 +60,7 @@
 					/>
 				</div>
 				<button
-					on:click={() => {
-						page = 'spin';
-					}}
+					on:click={goandspin}
 					class=" rounded-lg bg-blue-600 text-xl font-bold text-white transition-colors duration-200 hover:bg-blue-900"
 					>Ellenőrzés</button
 				>
@@ -49,15 +69,7 @@
 	{/if}
 	{#if page === 'spin'}
 		<div class="m-auto">
-			<Spin
-				segments={[
-					['Ingyen pénz', '#a0c1b9'],
-					['Ingyen kéz', '#70a0af'],
-					['Kajaaa', '#706993'],
-					['Pénz', '#331e38'],
-					['kajcsi', '#333']
-				]}
-			></Spin>
+			<Spin segments={data.wheel} {name} {azon} {url}></Spin>
 		</div>
 	{/if}
 </div>

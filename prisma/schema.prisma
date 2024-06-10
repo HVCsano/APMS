@@ -13,6 +13,7 @@ model log {
   szamla_id String   @db.VarChar(255)
   url       String   @db.LongText
   item      String   @db.VarChar(255)
+  used      Boolean  @default(false)
   date      DateTime @default(now()) @db.Timestamp(0)
 }
 
