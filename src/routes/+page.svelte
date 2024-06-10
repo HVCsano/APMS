@@ -55,10 +55,7 @@
 					['Ingyen kéz', '#70a0af'],
 					['Kajaaa', '#706993'],
 					['Pénz', '#331e38'],
-					['Ingyen kéz', '#70a0af'],
-					['Kajaaa', '#706993'],
-					['Ingyen kéz', '#70a0af'],
-					['Kajaaa', '#706993']
+					['kajcsi', '#333']
 				]}
 			></Spin>
 		</div>

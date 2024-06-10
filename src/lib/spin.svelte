@@ -109,12 +109,6 @@
 		transform: rotate(calc(var(--rot) * var(--i)));
 		display: flex;
 		justify-content: center;
-		clip-path: polygon(
-			0 0,
-			calc(100% - 5 * var(--max)) 0,
-			100% 100%,
-			0 calc(100% - 10 * var(--max))
-		);
 		align-items: center;
 		user-select: none;
 	}
