@@ -1,10 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { createEventDispatcher } from 'svelte';
-
-	const dispatch = createEventDispatcher();
 	let deg = 0;
-	const segments = ['Ingyen szereltetés', 'Ingyen kaja', 'Ingyen pénz', 'Ingyen autó'];
+	export let segments: string[][] = [];
 	let zoneSize = 360 / segments.length;
 	let rolling = false;
 	onMount(() => {
@@ -33,7 +30,7 @@
 			});
 			const handleWin = (actualDeg: number) => {
 				const winningSymbolNr = Math.ceil((360 - actualDeg) / zoneSize);
-				display.innerHTML = segments[winningSymbolNr - 1];
+				display.innerHTML = segments[winningSymbolNr - 1][0];
 				//display.innerHTML = symbolSegments[winningSymbolNr];
 				rolling = false;
 			};
@@ -48,11 +45,15 @@
 			alt=""
 			src="https://raw.githubusercontent.com/weibenfalk/wheel-of-fortune-part2/main/vanilla-js-wheel-of-fortune-part2-FINISHED/marker.png"
 		/>
-		<div id="wheel" class="rounded-full bg-red-600">
-			<div class="number" style="--i:1;--clr:#db7093;"><span>Ingyen szereltetés</span></div>
-			<div class="number" style="--i:2;--clr:#3545;"><span>Ingyen kaja</span></div>
-			<div class="number" style="--i:3;--clr:#333;"><span>Ingyen pénz</span></div>
-			<div class="number" style="--i:4;--clr:#bbb;"><span>Ingyen autó</span></div>
+		<div id="wheel" class="rounded-full">
+			{#each segments as seg}
+				<div
+					class="number"
+					style={`--i:${segments.indexOf(seg) + 1};--clr:${seg[1]};--rot:${zoneSize}deg;--max:${segments.length - 1}%`}
+				>
+					<span>{seg[0]}</span>
+				</div>
+			{/each}
 		</div>
 		<div id="display" class="text-white">Előkészítés...</div>
 	</div>
@@ -91,6 +92,7 @@
 	#wheel {
 		width: 100%;
 		height: 100%;
+		background-color: #333;
 		transform: rotate(0deg);
 		overflow: hidden;
 		box-shadow:
@@ -104,9 +106,15 @@
 		height: 50%;
 		background-color: var(--clr);
 		transform-origin: bottom right;
-		transform: rotate(calc(90deg * var(--i)));
+		transform: rotate(calc(var(--rot) * var(--i)));
 		display: flex;
 		justify-content: center;
+		clip-path: polygon(
+			0 0,
+			calc(100% - 5 * var(--max)) 0,
+			100% 100%,
+			0 calc(100% - 10 * var(--max))
+		);
 		align-items: center;
 		user-select: none;
 	}

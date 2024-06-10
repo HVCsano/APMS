@@ -49,7 +49,18 @@
 	{/if}
 	{#if page === 'spin'}
 		<div class="m-auto">
-			<Spin></Spin>
+			<Spin
+				segments={[
+					['Ingyen pénz', '#a0c1b9'],
+					['Ingyen kéz', '#70a0af'],
+					['Kajaaa', '#706993'],
+					['Pénz', '#331e38'],
+					['Ingyen kéz', '#70a0af'],
+					['Kajaaa', '#706993'],
+					['Ingyen kéz', '#70a0af'],
+					['Kajaaa', '#706993']
+				]}
+			></Spin>
 		</div>
 	{/if}
 </div>
