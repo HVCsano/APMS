@@ -130,7 +130,7 @@
 	}
 	#wheel .number {
 		position: absolute;
-		width: 301px;
+		width: 300px;
 		height: 50%;
 		transform-origin: bottom right;
 		transform: rotate(calc(var(--rot) * var(--i)));
@@ -138,10 +138,10 @@
 		justify-content: center;
 		align-items: center;
 		border-right: 2px solid white;
+		border-bottom: 2px solid white;
 		user-select: none;
 	}
 	#wheel .number span {
-		position: relative;
 		transform: rotate(45deg);
 		font-size: 2em;
 		color: white;
