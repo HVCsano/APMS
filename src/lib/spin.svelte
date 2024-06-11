@@ -143,7 +143,7 @@
 	}
 	#wheel .number span {
 		transform: rotate(45deg);
-		font-size: 2em;
+		font-size: 1em;
 		color: white;
 		font-weight: 700;
 		margin-left: 70px;
