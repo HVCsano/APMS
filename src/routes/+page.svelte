@@ -52,7 +52,7 @@
 					/>
 				</div>
 				<div>
-					<h2 class="font-bold">Kép a számlájáról: ((pl. Imgur, Medal, stb.))</h2>
+					<h2 class="font-bold">Kép a számlájáról: ((Imgur, Medal, képfeltöltés))</h2>
 					<input
 						bind:value={url}
 						type="text"
