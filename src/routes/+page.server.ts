@@ -2,13 +2,8 @@ import { prisma } from '$lib/prisma';
 import type { PageServerLoad } from './$types';
 
 export const load = (async () => {
-	let start = new Date();
-	let end = new Date();
-	start.setHours(14, 0, 0, 0);
-	end.setHours(23, 0, 0, 0);
 	const names: string[] = [];
-	let current = new Date();
-	if (start < current && current < end) {
+	if (new Date().getUTCHours() >= 12 && new Date().getUTCHours() <= 19) {
 		let cuccok = await prisma.nyeremenyek.findMany();
 		for (const item of cuccok) {
 			names.push(item.name);
