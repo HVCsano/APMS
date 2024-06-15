@@ -3,7 +3,7 @@ import type { PageServerLoad } from './$types';
 
 export const load = (async () => {
 	const names: string[] = [];
-	if (new Date().getUTCHours() >= 12 && new Date().getUTCHours() <= 19) {
+	if (new Date().getUTCHours() >= 13 && new Date().getUTCHours() <= 20) {
 		let cuccok = await prisma.nyeremenyek.findMany();
 		for (const item of cuccok) {
 			names.push(item.name);
