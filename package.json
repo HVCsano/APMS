@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"postinstall": "prisma generate",
+		"dbgen": "kysely-codegen",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
@@ -17,11 +17,13 @@
 		"@sveltejs/kit": "^2.21.5",
 		"@sveltejs/vite-plugin-svelte": "^5.1.0",
 		"@types/eslint": "^9.6.1",
+		"@types/node": "^24.0.1",
 		"autoprefixer": "^10.4.21",
 		"eslint": "^9.28.0",
 		"eslint-config-prettier": "^10.1.5",
 		"eslint-plugin-svelte": "^3.9.2",
 		"globals": "^16.2.0",
+		"kysely-codegen": "^0.18.5",
 		"prettier": "^3.5.3",
 		"prettier-plugin-svelte": "^3.4.0",
 		"prettier-plugin-tailwindcss": "^0.6.12",
@@ -36,8 +38,9 @@
 	"type": "module",
 	"packageManager": "pnpm@9.2.0",
 	"dependencies": {
-		"@prisma/client": "6.9.0",
 		"@tailwindcss/vite": "^4.1.10",
+		"kysely": "^0.28.2",
+		"mysql2": "^3.14.1",
 		"prisma": "^6.9.0"
 	}
 }

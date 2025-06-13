@@ -1,10 +1,10 @@
-import { prisma } from "$lib/prisma";
+import { db } from "$lib/db";
 import type { PageServerLoad } from "./$types";
 
 export const load = (async () => {
 	const names: string[] = [];
 	if (new Date().getUTCHours() >= 12 && new Date().getUTCHours() <= 21) {
-		const cuccok = await prisma.nyeremenyek.findMany();
+		const cuccok = await db.selectFrom("nyeremenyek").selectAll().execute();
 		for (const item of cuccok) {
 			names.push(item.name);
 		}

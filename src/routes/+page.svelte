@@ -24,6 +24,7 @@
 				if (res.error === 'alreadyurl') error = 'Ez a kép már fel lett töltve!';
 				if (res.error === 'alreadyazon') error = 'Ez a számla már fel lett töltve!';
 				if (res.error === 'dailycap') error = 'Naponta csak egyszer pörgethet!';
+				if (res.error === 'unknown_nyeremeny') error = 'Érvénytelen nyeremény!';
 			}
 		} else {
 			error = 'Kérem töltse ki az összes mezőt!';
