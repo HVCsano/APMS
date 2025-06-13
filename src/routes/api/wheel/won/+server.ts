@@ -26,14 +26,14 @@ export const GET: RequestHandler = async ({ url }) => {
 		reggel,
 	).where("name", "=", url.searchParams.get("name")!).executeTakeFirst();
 	if (third_check) return json({ error: "dailycap" }, { status: 401 });
-	const fourth_check = await db.selectFrom("nyeremenyek").selectAll().where(
-		"name",
-		"=",
-		url.searchParams.get("item")!,
-	).executeTakeFirst();
-	if (fourth_check) {
-		return json({ error: "unknown_nyeremeny" }, { status: 401 });
-	}
+	// const fourth_check = await db.selectFrom("nyeremenyek").selectAll().where(
+	// 	"name",
+	// 	"=",
+	// 	url.searchParams.get("item")!,
+	// ).executeTakeFirst();
+	// if (fourth_check) {
+	// 	return json({ error: "unknown_nyeremeny" }, { status: 401 });
+	// }
 	await db.insertInto("log").values({
 		name: url.searchParams.get("name")!,
 		url: url.searchParams.get("url")!,
