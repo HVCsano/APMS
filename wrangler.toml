@@ -1,4 +1,6 @@
 name = "apms-wheel"
 compatibility_flags = ["nodejs_compat"]
 compatibility_date = "2025-04-02"
-pages_build_output_dir = ".svelte-kit/cloudflare"
+main = "./.cloudflare/worker.js"
+site.bucket = "./.cloudflare/public"
+build.command = "npm run build"
