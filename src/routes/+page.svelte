@@ -1,11 +1,15 @@
 <script lang="ts">
 	import Spin from '$lib/spin.svelte';
-	export let data;
-	let name = '';
-	let url = '';
-	let azon = '';
-	let error = '';
-	let page: 'check' | 'spin' = 'check';
+	interface Props {
+		data: any;
+	}
+
+	let { data }: Props = $props();
+	let name = $state('');
+	let url = $state('');
+	let azon = $state('');
+	let error = $state('');
+	let page: 'check' | 'spin' = $state('check');
 	const goandspin = async () => {
 		error = '';
 		if (name != '' && url != '' && azon != '') {
@@ -35,7 +39,10 @@
 	<div class="flex h-screen text-center">
 		{#if page === 'check'}
 			<div class="m-auto">
-				<div class="flex flex-col gap-2 rounded-2xl bg-gray-900 p-5 text-white">
+				<form
+					class="flex flex-col gap-2 rounded-2xl bg-gray-900 p-5 text-white"
+					onsubmit={goandspin}
+				>
 					<h1 class="text-2xl font-bold text-white">Pörgetés előtt kérem töltse ki ezt a lapot.</h1>
 					<h2 class="font-bold text-red-600">{error}</h2>
 					<div>
@@ -65,14 +72,14 @@
 						/>
 					</div>
 					<button
-						on:click={goandspin}
+						type="submit"
 						class=" rounded-lg bg-blue-600 text-xl font-bold text-white transition-colors duration-200 hover:bg-blue-900"
 						>Ellenőrzés</button
 					>
 					<h2 class="rounded-lg bg-red-600 px-3 font-bold">
 						Az űrlap nem megfelelő kitöltése a pörgetés érvénytelenítését vonja maga után!
 					</h2>
-				</div>
+				</form>
 			</div>
 		{/if}
 		{#if page === 'spin'}

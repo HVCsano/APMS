@@ -1,14 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	let { segments = [], name, azon, url }: Props = $props();
 	let deg = 0;
-	let done = false;
-	export let segments: string[] = [];
+	let done = $state(false);
 	let zoneSize = 360 / segments.length;
-	export let name: string;
-	export let azon: string;
-	export let url: string;
+	interface Props {
+		segments?: string[];
+		name: string;
+		azon: string;
+		url: string;
+	}
+
 	let rolling = false;
-	let error = '';
+	let error = $state('');
 	onMount(() => {
 		const wheel = document.getElementById('wheel');
 		const display = document.getElementById('display');
